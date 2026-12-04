@@ -12,6 +12,8 @@ TEXT = ENTRY_PATH.read_text(encoding="utf-8").strip()
 
 if not TEXT or len(TEXT) > 280 or TEXT.count(".") != 1:
     raise SystemExit(f"sentence is {len(TEXT)} chars; gate is 1-280 chars, one sentence")
+if "\n" in TEXT or "\r" in TEXT:
+    raise SystemExit("sentence must be a single line")
 
 out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 out_dir.mkdir(parents=True, exist_ok=True)
